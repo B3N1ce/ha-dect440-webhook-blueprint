@@ -1,0 +1,96 @@
+blueprint:
+  name: "Fritz DECT 440 Single Webhook Matrix"
+  description: "Verarbeitet 12 Aktionen über einen zentralen Webhook mittels URL-Parametern (?button=id01)."
+  source_url: https://github.com/B3N1ce/ha-dect440-webhook-blueprint/blob/main/fritz_440_webhook.yaml
+  domain: automation
+  input:
+    webhook_id:
+      name: "Zentrale Webhook ID"
+      description: "Diese ID in der FRITZ!Box für alle Aktionen nutzen (z.B. fritz_440_taster_1)"
+    action_01:
+      name: "Aktion id01"
+      default: []
+      selector: { action: {} }
+    action_02:
+      name: "Aktion id02"
+      default: []
+      selector: { action: {} }
+    action_03:
+      name: "Aktion id03"
+      default: []
+      selector: { action: {} }
+    action_04:
+      name: "Aktion id04"
+      default: []
+      selector: { action: {} }
+    action_05:
+      name: "Aktion id05"
+      default: []
+      selector: { action: {} }
+    action_06:
+      name: "Aktion id06"
+      default: []
+      selector: { action: {} }
+    action_07:
+      name: "Aktion id07"
+      default: []
+      selector: { action: {} }
+    action_08:
+      name: "Aktion id08"
+      default: []
+      selector: { action: {} }
+    action_09:
+      name: "Aktion id09"
+      default: []
+      selector: { action: {} }
+    action_10:
+      name: "Aktion id10"
+      default: []
+      selector: { action: {} }
+    action_11:
+      name: "Aktion id11"
+      default: []
+      selector: { action: {} }
+    action_12:
+      name: "Aktion id12"
+      default: []
+      selector: { action: {} }
+
+mode: parallel
+
+trigger:
+  - platform: webhook
+    webhook_id: !input webhook_id
+    allowed_methods:
+      - GET
+
+action:
+  - variables:
+      # Wir suchen jetzt nach ?button=id01 am Ende der URL
+      clicked_button: "{{ trigger.query.button | default('unknown') }}"
+
+  - choose:
+      - conditions: "{{ clicked_button == 'id01' }}"
+        sequence: !input action_01
+      - conditions: "{{ clicked_button == 'id02' }}"
+        sequence: !input action_02
+      - conditions: "{{ clicked_button == 'id03' }}"
+        sequence: !input action_03
+      - conditions: "{{ clicked_button == 'id04' }}"
+        sequence: !input action_04
+      - conditions: "{{ clicked_button == 'id05' }}"
+        sequence: !input action_05
+      - conditions: "{{ clicked_button == 'id06' }}"
+        sequence: !input action_06
+      - conditions: "{{ clicked_button == 'id07' }}"
+        sequence: !input action_07
+      - conditions: "{{ clicked_button == 'id08' }}"
+        sequence: !input action_08
+      - conditions: "{{ clicked_button == 'id09' }}"
+        sequence: !input action_09
+      - conditions: "{{ clicked_button == 'id10' }}"
+        sequence: !input action_10
+      - conditions: "{{ clicked_button == 'id11' }}"
+        sequence: !input action_11
+      - conditions: "{{ clicked_button == 'id12' }}"
+        sequence: !input action_12
